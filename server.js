@@ -5,7 +5,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
 /*
  * ========================================
@@ -384,33 +384,7 @@ app.get('/api/dashboard/kpi', async (req, res) => {
 
 /*
  * ========================================
- * 5. TEACHER ASSIGNMENT ROUTES
- * ========================================
- */
-
-app.get('/', (req, res) => {
-  res.json({ message: 'TaskWave API Server Running' });
-});
-
-app.get('/api/status', (req, res) => {
-  res.json({ status: 'success', message: 'Server is running' });
-});
-
-app.get('/api/tasks', (req, res) => {
-  res.json([
-    { id: 1, title: 'Complete backend setup', completed: false },
-    { id: 2, title: 'Learn Express routes', completed: true },
-  ]);
-});
-
-app.post('/api/tasks', (req, res) => {
-  console.log('Received task:', req.body);
-  res.json({ success: true, message: 'Task created successfully', task: req.body });
-});
-
-/*
- * ========================================
- * 6. START THE SERVER
+ * 5. START THE SERVER
  * ========================================
  *
  * app.listen() tells Node to:
