@@ -3,6 +3,11 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 app.use(express.json());
+/*
+When a client sends a POST, PUT, or PATCH request with 
+Content-Type: application/json, Express reads the raw body stream, 
+parses it with JSON.parse(), and attaches the result to req.body.
+*/
 const PORT = process.env.PORT || 5000;
 const orders = [
   { id: 'ORD-001', customerId: 'CUST-01', productId: 'PROD-01', quantity: 2, unitPrice: 1500, status: 'paid', createdAt: '2026-06-01T10:00:00Z' },
@@ -165,7 +170,7 @@ app.get('/api/status', (req, res) => {
 });
 app.get('/api/tasks', (req, res) => {
   res.json([
-    { id: 1, title: 'Complete backend setup', completed: false },
+    { id: 1, title: 'backend setup', completed: false },
     { id: 2, title: 'Learn Express routes', completed: true },
   ]); });
 app.post('/api/tasks', (req, res) => {
