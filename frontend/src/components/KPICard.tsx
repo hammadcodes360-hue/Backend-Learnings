@@ -1,5 +1,4 @@
 import { type LucideIcon } from 'lucide-react'
-
 interface KPICardProps {
   label: string
   value: string
@@ -7,7 +6,6 @@ interface KPICardProps {
   icon: LucideIcon
   color: string
 }
-
 export function KPICard({ label, value, subtitle, icon: Icon, color }: KPICardProps) {
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">

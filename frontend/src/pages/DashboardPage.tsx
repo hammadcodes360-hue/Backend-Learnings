@@ -3,19 +3,15 @@ import { DollarSign, ShoppingCart, TrendingUp, User, Percent } from 'lucide-reac
 import { dashboardService, type KPIData } from '@/services/dashboard'
 import { KPICard } from '@/components/KPICard'
 import { MonthlyChart } from '@/components/MonthlyChart'
-
 export function DashboardPage() {
   const [data, setData] = useState<KPIData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-
   useEffect(() => {
     dashboardService.getKPIs()
       .then((res) => setData(res.data.data))
       .catch(() => setError('Failed to load dashboard data. Make sure the backend server is running.'))
-      .finally(() => setLoading(false))
-  }, [])
-
+      .finally(() => setLoading(false)) }, [])
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -29,7 +25,6 @@ export function DashboardPage() {
       </div>
     )
   }
-
   if (error) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -49,13 +44,10 @@ export function DashboardPage() {
       </div>
     )
   }
-
   if (!data) return null
-
   const fmt = (n: number) => `$${n.toLocaleString()}`
   const growthColor = data.monthlyGrowth.raw >= 0 ? 'text-green-600' : 'text-red-600'
   const growthIcon = data.monthlyGrowth.raw >= 0 ? '▲' : '▼'
-
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="border-b border-gray-200 bg-white">
@@ -69,13 +61,11 @@ export function DashboardPage() {
           <p className="text-xs text-gray-400">Dashboard</p>
         </div>
       </header>
-
       <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
           <p className="text-sm text-gray-500 mt-1">Your business at a glance</p>
         </div>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <KPICard
             label={data.revenue.label}
@@ -106,7 +96,6 @@ export function DashboardPage() {
             color="text-purple-600 bg-purple-50"
           />
         </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
             <h3 className="text-lg font-semibold text-gray-900 mb-1">Top Customer</h3>

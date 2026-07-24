@@ -1,11 +1,9 @@
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
 } from 'recharts'
-
 interface MonthlyChartProps {
   data: Record<string, number>
 }
-
 export function MonthlyChart({ data }: MonthlyChartProps) {
   const chartData = Object.entries(data)
     .map(([month, value]) => ({
@@ -13,11 +11,9 @@ export function MonthlyChart({ data }: MonthlyChartProps) {
       revenue: value,
     }))
     .sort((a, b) => a.month.localeCompare(b.month))
-
   if (chartData.length === 0) {
     return <p className="text-sm text-gray-400 text-center py-8">No monthly data yet</p>
   }
-
   return (
     <div className="h-64">
       <ResponsiveContainer width="100%" height="100%">
