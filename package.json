@@ -1,13 +1,15 @@
 {
-  "name": "backend-express-basics",
+  "name": "data_base_integration_integrity_03",
   "version": "1.0.0",
-  "description": "RESTful CRUD API with Express middleware",
+  "description": "Express + MongoDB task management API with async database queries",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
   "dependencies": {
-    "express": "^4.21.0"
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
   }
 }
