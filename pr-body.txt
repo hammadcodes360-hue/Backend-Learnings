@@ -1,0 +1,21 @@
+﻿## Summary
+Migrated from in-memory array storage to MongoDB with Mongoose.
+
+## Changes
+- dotenv: Environment config with .env / .env.example
+- config/db.js: MongoDB connection with error handling
+- models/Task.js: Mongoose schema (title, description, completed, timestamps)
+- routes/tasks.js: All CRUD endpoints refactored to async/await with try/catch
+- server.js: Entry point with DB connection + Express setup
+
+## Endpoints
+GET /api/tasks - List all tasks (filterable by ?completed=)
+GET /api/tasks/:id - Get single task
+POST /api/tasks - Create task
+PUT /api/tasks/:id - Update task
+DELETE /api/tasks/:id - Delete task
+
+## To Test
+1. Ensure MongoDB is running locally
+2. npm install
+3. npm start
